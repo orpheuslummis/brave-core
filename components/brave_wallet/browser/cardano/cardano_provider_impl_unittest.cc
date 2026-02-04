@@ -90,7 +90,8 @@ class CardanoProviderImplUnitTest : public testing::Test {
               std::make_unique<
                   testing::NiceMock<MockBraveWalletProviderDelegate>>();
           return result;
-        }));
+        }),
+        url::Origin());
   }
 
   void CreateWallet() {
