@@ -9,9 +9,11 @@
 #include <memory>
 #include <vector>
 
+#include "base/files/file_path.h"
 #include "base/functional/callback.h"
 #include "base/memory/weak_ptr.h"
 #include "base/timer/timer.h"
+#include "brave/components/local_ai/browser/local_models_updater.h"
 #include "brave/components/local_ai/common/local_ai.mojom.h"
 #include "components/keyed_service/core/keyed_service.h"
 #include "content/public/browser/web_contents_observer.h"
@@ -60,7 +62,9 @@ class WasmWebContentsObserver : public content::WebContentsObserver {
 //
 // The service is currently implemented using Candle (see candle_embedding_gemma
 // resources), but the API is framework-agnostic to allow future flexibility.
-class LocalAIService : public KeyedService, public mojom::LocalAIService {
+class LocalAIService : public KeyedService,
+                       public mojom::LocalAIService,
+                       public LocalModelsUpdaterState::Observer {
  public:
   explicit LocalAIService(content::BrowserContext* browser_context);
   ~LocalAIService() override;
@@ -82,9 +86,16 @@ class LocalAIService : public KeyedService, public mojom::LocalAIService {
  private:
   friend class WasmWebContentsObserver;
 
+  // LocalModelsUpdaterState::Observer:
+  void OnLocalModelsReady(const base::FilePath& install_dir) override;
+
   // KeyedService:
   void Shutdown() override;
 
+  void LoadModelFiles();
+  void OnEmbeddingGemmaModelFilesLoaded(mojom::ModelFilesPtr model_files);
+  void OnModelFilesLoaded(bool success);
+  void RetryLoadModel();
   void EnsureWasmWebContents();
   void CloseWasmWebContents();
   void StartIdleTimer();
@@ -104,9 +115,15 @@ class LocalAIService : public KeyedService, public mojom::LocalAIService {
   // Single embedder remote (shared by all callers)
   mojo::Remote<mojom::EmbeddingGemmaInterface> embedding_gemma_remote_;
 
+  // Model loading state
+  base::FilePath pending_model_path_;
+  int model_load_retry_count_ = 0;
+  static constexpr int kMaxModelLoadRetries = 10;
+
   // Track readiness conditions
   bool wasm_page_loaded_ = false;
-  bool embedding_ready_ = false;
+  bool component_ready_ = false;
+  bool model_initialized_ = false;
 
   // Holds an Embed() call that arrived before the WASM model was ready.
   // Requests are drained in FIFO order once the model is initialized.
@@ -122,6 +139,7 @@ class LocalAIService : public KeyedService, public mojom::LocalAIService {
   };
   std::vector<PendingEmbedRequest> pending_embed_requests_;
 
+  void TryLoadModel();
   void ProcessPendingEmbedRequests();
 
   // Idle timer to close WebContents when not in use
