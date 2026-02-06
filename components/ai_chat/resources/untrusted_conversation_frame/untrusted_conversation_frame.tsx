@@ -11,6 +11,7 @@ import '$web-common/defaultTrustedTypesPolicy'
 import ConversationEntries from './components/conversation_entries'
 import { UntrustedConversationContextProvider } from './untrusted_conversation_context'
 import { untrustedFrameDragHandlingSetup } from './hooks/useUntrustedFrameDragHandling'
+import { useIOSLeoOneTapFix } from '../common/useIOSLeoOneTapFix'
 
 import '../common/strings'
 
@@ -20,6 +21,7 @@ setIconBasePath('chrome-untrusted://resources/brave-icons')
 untrustedFrameDragHandlingSetup()
 
 function App() {
+  useIOSLeoOneTapFix()
   return (
     <UntrustedConversationContextProvider>
       <ConversationEntries />

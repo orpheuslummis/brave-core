@@ -95,6 +95,7 @@ function ConversationItem(props: ConversationItemProps) {
           isActive && styles.navItemActive,
           isOptionsMenuOpen && styles.isOptionsMenuOpen,
         )}
+        data-ai-chat-nav-item
         onClick={(e) => {
           if (isEditing) {
             e.preventDefault()

@@ -24,6 +24,7 @@ import Loading from './components/loading'
 import { ActiveChatProviderFromUrl } from './state/active_chat_context'
 
 import '../common/strings'
+import { useIOSLeoOneTapFix } from '../common/useIOSLeoOneTapFix'
 
 setIconBasePath('chrome://resources/brave-icons')
 
@@ -31,6 +32,7 @@ setIconBasePath('chrome://resources/brave-icons')
 const api = getAPI()
 
 function App() {
+  useIOSLeoOneTapFix()
   React.useEffect(() => {
     document.getElementById('mountPoint')?.classList.add('loaded')
   }, [])
