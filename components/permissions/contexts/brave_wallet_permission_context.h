@@ -53,6 +53,7 @@ class BraveWalletPermissionContext
       blink::PermissionType permission,
       content::RenderFrameHost* rfh,
       const std::vector<std::string>& addresses,
+      const url::Origin& origin,
       base::OnceCallback<void(const std::vector<content::PermissionResult>&)>
           callback);
   static bool HasRequestsInProgress(content::RenderFrameHost* rfh,

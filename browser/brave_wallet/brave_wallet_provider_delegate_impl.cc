@@ -92,7 +92,8 @@ void BraveWalletProviderDelegateImpl::ShowWalletOnboarding() {
 }
 
 void BraveWalletProviderDelegateImpl::ShowAccountCreation(
-    mojom::CoinType type) {
+    mojom::CoinType type,
+    const url::Origin& origin) {
   DCHECK(type == mojom::CoinType::SOL || type == mojom::CoinType::ADA);
   ::brave_wallet::ShowAccountCreation(web_contents(), type);
 }
@@ -117,6 +118,7 @@ BraveWalletProviderDelegateImpl::GetAllowedAccounts(
 void BraveWalletProviderDelegateImpl::RequestPermissions(
     mojom::CoinType type,
     const std::vector<std::string>& accounts,
+    const url::Origin& origin,
     RequestPermissionsCallback callback) {
   if (!IsWeb3NotificationAllowed()) {
     std::move(callback).Run(mojom::RequestPermissionsError::kNone,
@@ -140,7 +142,7 @@ void BraveWalletProviderDelegateImpl::RequestPermissions(
   }
 
   permissions::BraveWalletPermissionContext::RequestPermissions(
-      *permission, content::RenderFrameHost::FromID(host_id_), accounts,
+      *permission, content::RenderFrameHost::FromID(host_id_), accounts, origin,
       base::BindOnce(&OnRequestPermissions, accounts, std::move(callback)));
 }
 

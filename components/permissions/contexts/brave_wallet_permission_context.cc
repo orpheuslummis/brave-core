@@ -186,6 +186,7 @@ void BraveWalletPermissionContext::RequestPermissions(
     blink::PermissionType permission,
     content::RenderFrameHost* rfh,
     const std::vector<std::string>& addresses,
+    const url::Origin& requesting_origin,
     base::OnceCallback<void(const std::vector<content::PermissionResult>&)>
         callback) {
   if (!rfh) {
@@ -214,7 +215,7 @@ void BraveWalletPermissionContext::RequestPermissions(
   // because PermissionManager::RequestPermissions only accepts a single origin
   // parameter to be passes in.
   auto origin = brave_wallet::GetConcatOriginFromWalletAddresses(
-      rfh->GetLastCommittedOrigin(), addresses);
+      requesting_origin, addresses);
   if (!origin) {
     std::move(callback).Run(std::vector<content::PermissionResult>());
     return;

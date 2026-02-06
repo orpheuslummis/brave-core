@@ -12,6 +12,7 @@
 
 #include "base/functional/callback.h"
 #include "brave/components/brave_wallet/common/brave_wallet.mojom-forward.h"
+#include "url/origin.h"
 
 namespace brave_wallet {
 
@@ -33,9 +34,11 @@ class BraveWalletProviderDelegate {
   virtual void UnlockWallet() = 0;
   virtual void WalletInteractionDetected() = 0;
   virtual void ShowWalletOnboarding() = 0;
-  virtual void ShowAccountCreation(mojom::CoinType type) = 0;
+  virtual void ShowAccountCreation(mojom::CoinType type,
+                                   const url::Origin& origin) = 0;
   virtual void RequestPermissions(mojom::CoinType type,
                                   const std::vector<std::string>& accounts,
+                                  const url::Origin& origin,
                                   RequestPermissionsCallback) = 0;
   virtual bool IsAccountAllowed(mojom::CoinType type,
                                 const std::string& account) = 0;

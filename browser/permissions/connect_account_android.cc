@@ -81,7 +81,7 @@ static void JNI_ConnectAccountFragment_ConnectAccount(
   }
 
   permissions::BraveWalletPermissionContext::RequestPermissions(
-      *permission, rfh, {account_address},
+      *permission, rfh, {account_address}, rfh->GetLastCommittedOrigin(),
       base::BindOnce(
           [](JNIEnv* env,
              base::android::ScopedJavaGlobalRef<jobject> java_callback,

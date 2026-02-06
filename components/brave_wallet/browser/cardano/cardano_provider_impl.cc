@@ -90,7 +90,7 @@ void CardanoProviderImpl::RequestCardanoPermissions(
 
     case PermissionCheckResult::kNoAccounts:
       if (!wallet_page_shown_) {
-        delegate_->ShowAccountCreation(mojom::CoinType::ADA);
+        delegate_->ShowAccountCreation(mojom::CoinType::ADA, origin_);
         wallet_page_shown_ = true;
       }
       std::move(callback).Run(mojom::CardanoProviderErrorBundle::New(
@@ -130,7 +130,7 @@ void CardanoProviderImpl::RequestCardanoPermissions(
       auto cardano_account_ids = GetCardanoAccountPermissionIdentifiers(
           brave_wallet_service_->keyring_service());
       return delegate_->RequestPermissions(
-          mojom::CoinType::ADA, cardano_account_ids,
+          mojom::CoinType::ADA, cardano_account_ids, origin,
           base::BindOnce(&CardanoProviderImpl::OnRequestCardanoPermissions,
                          weak_ptr_factory_.GetWeakPtr(), std::move(cardano_api),
                          std::move(callback), origin));
@@ -218,11 +218,11 @@ void CardanoProviderImpl::OnRequestCardanoPermissions(
     return;
   }
 
-  cardano_api_receivers_.Add(std::make_unique<CardanoApiImpl>(
-                                 brave_wallet_service_.get(),
-                                 delegate_factory_.Run(), account_id.Clone(),
-                                 origin_),
-                             std::move(cardano_api));
+  cardano_api_receivers_.Add(
+      std::make_unique<CardanoApiImpl>(brave_wallet_service_.get(),
+                                       delegate_factory_.Run(),
+                                       account_id.Clone(), origin_),
+      std::move(cardano_api));
 
   std::move(callback).Run(nullptr);
 }

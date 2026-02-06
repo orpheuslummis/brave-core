@@ -92,8 +92,7 @@ BraveWalletProviderScriptKey const BraveWalletProviderScriptKeyWalletStandard =
       brave_wallet_service,
       std::make_unique<brave_wallet::BraveWalletProviderDelegateBridge>(
           delegate),
-      profile->GetPrefs(),
-      committed_origin);
+      profile->GetPrefs(), committed_origin);
   return [[BraveWalletEthereumProviderMojoImpl alloc]
       initWithEthereumProviderImpl:std::move(provider)];
 }

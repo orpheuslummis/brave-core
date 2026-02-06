@@ -9,6 +9,8 @@
 #import <Foundation/Foundation.h>
 #import "brave_wallet.mojom.objc.h"
 
+@class URLOriginIOS;
+
 NS_ASSUME_NONNULL_BEGIN
 
 typedef void (^RequestPermissionsCallback)(
@@ -23,9 +25,11 @@ OBJC_EXPORT
 - (void)showWalletOnboarding;
 - (void)showWalletBackup;
 - (void)unlockWallet;
-- (void)showAccountCreation:(BraveWalletCoinType)type;
+- (void)showAccountCreation:(BraveWalletCoinType)type
+                     origin:(URLOriginIOS*)origin;
 - (void)requestPermissions:(BraveWalletCoinType)type
                   accounts:(NSArray<NSString*>*)accounts
+                    origin:(URLOriginIOS*)origin
                 completion:(RequestPermissionsCallback)completion;
 - (bool)isAccountAllowed:(BraveWalletCoinType)type account:(NSString*)account;
 - (nullable NSArray<NSString*>*)getAllowedAccounts:(BraveWalletCoinType)type

@@ -67,10 +67,12 @@ class MockBraveWalletProviderDelegate : public BraveWalletProviderDelegate {
   MOCK_METHOD0(UnlockWallet, void());
   MOCK_METHOD0(WalletInteractionDetected, void());
   MOCK_METHOD0(ShowWalletOnboarding, void());
-  MOCK_METHOD1(ShowAccountCreation, void(mojom::CoinType type));
-  MOCK_METHOD3(RequestPermissions,
+  MOCK_METHOD2(ShowAccountCreation,
+               void(mojom::CoinType type, const url::Origin& origin));
+  MOCK_METHOD4(RequestPermissions,
                void(mojom::CoinType type,
                     const std::vector<std::string>& accounts,
+                    const url::Origin& origin,
                     RequestPermissionsCallback));
   MOCK_METHOD2(IsAccountAllowed,
                bool(mojom::CoinType type, const std::string& account));

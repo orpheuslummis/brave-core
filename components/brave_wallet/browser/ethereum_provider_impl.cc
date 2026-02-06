@@ -226,8 +226,7 @@ void EthereumProviderImpl::AddEthereumChain(base::ListValue params,
           ->GetNetworkURL(chain_id_lower, mojom::CoinType::ETH)
           .is_valid()) {
     if (base::CompareCaseInsensitiveASCII(
-            json_rpc_service_->GetChainIdSync(mojom::CoinType::ETH,
-                                              origin_),
+            json_rpc_service_->GetChainIdSync(mojom::CoinType::ETH, origin_),
             chain_id_lower) != 0) {
       SwitchEthereumChain(chain_id_lower, std::move(callback), std::move(id));
       return;
@@ -263,8 +262,8 @@ void EthereumProviderImpl::AddEthereumChain(base::ListValue params,
         std::move(id), std::move(formed_response), reject, "", true));
     return;
   }
-  auto error_message = json_rpc_service_->AddEthereumChainForOrigin(
-      std::move(chain), origin_);
+  auto error_message =
+      json_rpc_service_->AddEthereumChainForOrigin(std::move(chain), origin_);
 
   if (!error_message.empty()) {
     base::Value formed_response = GetProviderErrorDictionary(
@@ -285,8 +284,7 @@ void EthereumProviderImpl::SwitchEthereumChain(const std::string& chain_id,
                                                base::Value id) {
   // Only show bubble when there is no immediate error
   if (json_rpc_service_->AddSwitchEthereumChainRequest(
-          chain_id, origin_, std::move(callback),
-          std::move(id))) {
+          chain_id, origin_, std::move(callback), std::move(id))) {
     delegate_->ShowPanel();
   }
 }
@@ -415,8 +413,8 @@ void EthereumProviderImpl::SignMessage(const std::string& address,
 
   // Non SIWE compliant message will fallback to eip-191(Signed Data Standard)
   if (siwe_message) {
-    const std::string chain_id_hex = json_rpc_service_->GetChainIdSync(
-        mojom::CoinType::ETH, origin_);
+    const std::string chain_id_hex =
+        json_rpc_service_->GetChainIdSync(mojom::CoinType::ETH, origin_);
     uint64_t chain_id;
     if (!base::HexStringToUInt64(chain_id_hex, &chain_id) ||
         chain_id != siwe_message->chain_id) {
@@ -536,8 +534,8 @@ void EthereumProviderImpl::EthSubscribe(const std::string& event_type,
                                         std::optional<base::DictValue> filter,
                                         RequestCallback callback,
                                         base::Value id) {
-  const std::string& chain_id = json_rpc_service_->GetChainIdSync(
-      mojom::CoinType::ETH, origin_);
+  const std::string& chain_id =
+      json_rpc_service_->GetChainIdSync(mojom::CoinType::ETH, origin_);
   if (event_type == kEthSubscribeNewHeads) {
     auto& new_subscription =
         eth_subscriptions_.emplace_back(ToHex(crypto::RandBytesAsVector(16)));
@@ -590,8 +588,8 @@ bool EthereumProviderImpl::UnsubscribeBlockObserver(
   bool found = it != eth_subscriptions_.end();
   if (found) {
     if (eth_subscriptions_.size() == 1) {
-      eth_block_tracker_.Stop(json_rpc_service_->GetChainIdSync(
-          mojom::CoinType::ETH, origin_));
+      eth_block_tracker_.Stop(
+          json_rpc_service_->GetChainIdSync(mojom::CoinType::ETH, origin_));
     }
     eth_subscriptions_.erase(it);
   }
@@ -694,8 +692,8 @@ void EthereumProviderImpl::SignTypedMessage(
     RequestCallback callback,
     base::Value id) {
   if (eth_sign_typed_data->chain_id) {
-    auto active_chain_id = json_rpc_service_->GetChainIdSync(
-        mojom::CoinType::ETH, origin_);
+    auto active_chain_id =
+        json_rpc_service_->GetChainIdSync(mojom::CoinType::ETH, origin_);
     if (!base::EqualsCaseInsensitiveASCII(*eth_sign_typed_data->chain_id,
                                           active_chain_id)) {
       return RejectMismatchError(
@@ -733,10 +731,9 @@ void EthereumProviderImpl::SignMessageInternal(
   CHECK(sign_data);
   bool is_eip712 = sign_data->is_eth_sign_typed_data();
   auto request = mojom::SignMessageRequest::New(
-      MakeOriginInfo(origin_), 0, account_id.Clone(),
-      std::move(sign_data), mojom::CoinType::ETH,
-      json_rpc_service_->GetChainIdSync(mojom::CoinType::ETH,
-                                        origin_));
+      MakeOriginInfo(origin_), 0, account_id.Clone(), std::move(sign_data),
+      mojom::CoinType::ETH,
+      json_rpc_service_->GetChainIdSync(mojom::CoinType::ETH, origin_));
 
   brave_wallet_service_->AddSignMessageRequest(
       std::move(request),
@@ -972,8 +969,7 @@ void EthereumProviderImpl::HandleEthSendRawTransactionMethod(
     return;
   }
   json_rpc_service_->SendRawTransaction(
-      json_rpc_service_->GetChainIdSync(mojom::CoinType::ETH,
-                                        origin_),
+      json_rpc_service_->GetChainIdSync(mojom::CoinType::ETH, origin_),
       *signed_transaction,
       base::BindOnce(&EthereumProviderImpl::OnSendRawTransaction,
                      weak_factory_.GetWeakPtr(), std::move(callback),
@@ -1071,8 +1067,8 @@ void EthereumProviderImpl::HandleEthDecryptMethod(JsonRpcRequest request,
     return;
   }
   Decrypt(eth_decrypt_params->untrusted_encrypted_data_json,
-          eth_decrypt_params->address, origin_,
-          std::move(callback), std::move(request.id));
+          eth_decrypt_params->address, origin_, std::move(callback),
+          std::move(request.id));
 }
 
 void EthereumProviderImpl::HandleWalletWatchAssetMethod(
@@ -1090,8 +1086,8 @@ void EthereumProviderImpl::HandleWalletWatchAssetMethod(
                        std::move(request.id));
     return;
   }
-  token->chain_id = json_rpc_service_->GetChainIdSync(mojom::CoinType::ETH,
-                                                      origin_);
+  token->chain_id =
+      json_rpc_service_->GetChainIdSync(mojom::CoinType::ETH, origin_);
   AddSuggestToken(std::move(token), std::move(callback), std::move(request.id));
 }
 
@@ -1110,8 +1106,8 @@ void EthereumProviderImpl::HandleMetamaskWatchAssetMethod(
                        std::move(request.id));
     return;
   }
-  token->chain_id = json_rpc_service_->GetChainIdSync(mojom::CoinType::ETH,
-                                                      origin_);
+  token->chain_id =
+      json_rpc_service_->GetChainIdSync(mojom::CoinType::ETH, origin_);
   AddSuggestToken(std::move(token), std::move(callback), std::move(request.id));
 }
 
@@ -1199,9 +1195,9 @@ void EthereumProviderImpl::CommonRequestOrSendAsync(
     return;
   }
 
-  json_rpc_service_->Request(json_rpc_service_->GetChainIdSync(
-                                 mojom::CoinType::ETH, origin_),
-                             std::move(*json_rpc_request), std::move(callback));
+  json_rpc_service_->Request(
+      json_rpc_service_->GetChainIdSync(mojom::CoinType::ETH, origin_),
+      std::move(*json_rpc_request), std::move(callback));
 }
 
 void EthereumProviderImpl::Send(const std::string& method,
@@ -1279,7 +1275,7 @@ void EthereumProviderImpl::RequestEthereumPermissions(
   } else {
     // Request accounts if no accounts are connected.
     delegate_->RequestPermissions(
-        mojom::CoinType::ETH, addresses,
+        mojom::CoinType::ETH, addresses, origin,
         base::BindOnce(&EthereumProviderImpl::OnRequestEthereumPermissions,
                        weak_factory_.GetWeakPtr(), std::move(callback),
                        std::move(id), method, origin));
@@ -1294,8 +1290,7 @@ void EthereumProviderImpl::Enable(EnableCallback callback) {
         std::move(callback), base::Value());
     return;
   }
-  RequestEthereumPermissions(std::move(callback), base::Value(), "",
-                             origin_);
+  RequestEthereumPermissions(std::move(callback), base::Value(), "", origin_);
   delegate_->WalletInteractionDetected();
 }
 
@@ -1417,8 +1412,8 @@ void EthereumProviderImpl::GetAllowedAccountsInternal(
     }
     update_bindings = false;
   } else {
-    formed_response = base::Value(
-        PermissionRequestResponseToValue(origin_, accounts));
+    formed_response =
+        base::Value(PermissionRequestResponseToValue(origin_, accounts));
     update_bindings = true;
   }
   std::move(callback).Run(mojom::EthereumProviderResponse::New(
@@ -1447,8 +1442,8 @@ void EthereumProviderImpl::Web3ClientVersion(RequestCallback callback,
 
 void EthereumProviderImpl::GetChainId(GetChainIdCallback callback) {
   if (json_rpc_service_) {
-    json_rpc_service_->GetChainIdForOrigin(
-        mojom::CoinType::ETH, origin_, std::move(callback));
+    json_rpc_service_->GetChainIdForOrigin(mojom::CoinType::ETH, origin_,
+                                           std::move(callback));
   }
 }
 
@@ -1609,8 +1604,8 @@ void EthereumProviderImpl::AddSuggestToken(mojom::BlockchainTokenPtr token,
     return RejectInvalidParams(std::move(id), std::move(callback));
   }
 
-  auto request = mojom::AddSuggestTokenRequest::New(
-      MakeOriginInfo(origin_), std::move(token));
+  auto request = mojom::AddSuggestTokenRequest::New(MakeOriginInfo(origin_),
+                                                    std::move(token));
   brave_wallet_service_->AddSuggestTokenRequest(
       std::move(request), std::move(callback), std::move(id));
   delegate_->ShowPanel();

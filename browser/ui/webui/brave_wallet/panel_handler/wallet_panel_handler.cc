@@ -105,6 +105,7 @@ void WalletPanelHandler::RequestPermission(
   permissions::BraveWalletPermissionContext::RequestPermissions(
       *permission, rfh,
       {brave_wallet::GetAccountPermissionIdentifier(account_id)},
+      rfh->GetLastCommittedOrigin(),
       base::BindOnce(
           [](RequestPermissionCallback cb,
              const std::vector<content::PermissionResult>& responses) {

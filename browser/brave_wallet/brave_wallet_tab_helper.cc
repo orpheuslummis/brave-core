@@ -89,8 +89,7 @@ void BraveWalletTabHelper::BindEthereumProvider(
           host_content_settings_map, brave_wallet_service,
           std::make_unique<BraveWalletProviderDelegateImpl>(
               web_contents, frame_host->GetGlobalId()),
-          prefs,
-          origin),
+          prefs, origin),
       std::move(receiver));
 }
 
