@@ -3,40 +3,40 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this file,
 // You can obtain one at https://mozilla.org/MPL/2.0/.
 
-#include "brave/browser/local_ai/candle_service_factory.h"
+#include "brave/browser/local_ai/local_ai_service_factory.h"
 
 #include <memory>
 
 #include "base/no_destructor.h"
-#include "brave/components/local_ai/browser/candle_service.h"
+#include "brave/components/local_ai/browser/local_ai_service.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/profiles/profile_selections.h"
 
 namespace local_ai {
 
 // static
-CandleServiceFactory* CandleServiceFactory::GetInstance() {
-  static base::NoDestructor<CandleServiceFactory> instance;
+LocalAIServiceFactory* LocalAIServiceFactory::GetInstance() {
+  static base::NoDestructor<LocalAIServiceFactory> instance;
   return instance.get();
 }
 
 // static
-CandleService* CandleServiceFactory::GetForProfile(Profile* profile) {
-  return static_cast<CandleService*>(
+LocalAIService* LocalAIServiceFactory::GetForProfile(Profile* profile) {
+  return static_cast<LocalAIService*>(
       GetInstance()->GetServiceForBrowserContext(profile, true));
 }
 
-CandleServiceFactory::CandleServiceFactory()
+LocalAIServiceFactory::LocalAIServiceFactory()
     : ProfileKeyedServiceFactory(
-          "CandleService",
+          "LocalAIService",
           ProfileSelections::BuildRedirectedInIncognito()) {}
 
-CandleServiceFactory::~CandleServiceFactory() = default;
+LocalAIServiceFactory::~LocalAIServiceFactory() = default;
 
 std::unique_ptr<KeyedService>
-CandleServiceFactory::BuildServiceInstanceForBrowserContext(
+LocalAIServiceFactory::BuildServiceInstanceForBrowserContext(
     content::BrowserContext* context) const {
-  return std::make_unique<CandleService>(context);
+  return std::make_unique<LocalAIService>(context);
 }
 
 }  // namespace local_ai

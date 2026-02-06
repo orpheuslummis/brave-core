@@ -24,8 +24,8 @@ static_library("browser") {
   # Desktop (non-iOS) implementation adds CandleService
   if (!is_ios) {
     sources += [
-      "candle_service.cc",
-      "candle_service.h",
+      "local_ai_service.cc",
+      "local_ai_service.h",
     ]
 
     deps += [

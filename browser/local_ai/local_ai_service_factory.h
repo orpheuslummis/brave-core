@@ -3,8 +3,8 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this file,
 // You can obtain one at https://mozilla.org/MPL/2.0/.
 
-#ifndef BRAVE_BROWSER_LOCAL_AI_CANDLE_SERVICE_FACTORY_H_
-#define BRAVE_BROWSER_LOCAL_AI_CANDLE_SERVICE_FACTORY_H_
+#ifndef BRAVE_BROWSER_LOCAL_AI_LOCAL_AI_SERVICE_FACTORY_H_
+#define BRAVE_BROWSER_LOCAL_AI_LOCAL_AI_SERVICE_FACTORY_H_
 
 #include <memory>
 
@@ -20,21 +20,21 @@ class NoDestructor;
 
 namespace local_ai {
 
-class CandleService;
+class LocalAIService;
 
-class CandleServiceFactory : public ProfileKeyedServiceFactory {
+class LocalAIServiceFactory : public ProfileKeyedServiceFactory {
  public:
-  static CandleServiceFactory* GetInstance();
-  static CandleService* GetForProfile(Profile* profile);
+  static LocalAIServiceFactory* GetInstance();
+  static LocalAIService* GetForProfile(Profile* profile);
 
-  CandleServiceFactory();
+  LocalAIServiceFactory();
 
  private:
-  friend base::NoDestructor<CandleServiceFactory>;
-  ~CandleServiceFactory() override;
+  friend base::NoDestructor<LocalAIServiceFactory>;
+  ~LocalAIServiceFactory() override;
 
-  CandleServiceFactory(const CandleServiceFactory&) = delete;
-  CandleServiceFactory& operator=(const CandleServiceFactory&) = delete;
+  LocalAIServiceFactory(const LocalAIServiceFactory&) = delete;
+  LocalAIServiceFactory& operator=(const LocalAIServiceFactory&) = delete;
 
   // ProfileKeyedServiceFactory:
   std::unique_ptr<KeyedService> BuildServiceInstanceForBrowserContext(
@@ -43,4 +43,4 @@ class CandleServiceFactory : public ProfileKeyedServiceFactory {
 
 }  // namespace local_ai
 
-#endif  // BRAVE_BROWSER_LOCAL_AI_CANDLE_SERVICE_FACTORY_H_
+#endif  // BRAVE_BROWSER_LOCAL_AI_LOCAL_AI_SERVICE_FACTORY_H_

@@ -5,8 +5,8 @@
 
 source_set("local_ai") {
   sources = [
-    "candle_service_factory.cc",
-    "candle_service_factory.h",
+    "local_ai_service_factory.cc",
+    "local_ai_service_factory.h",
   ]
 
   deps = [
