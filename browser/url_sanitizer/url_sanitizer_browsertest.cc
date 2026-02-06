@@ -234,16 +234,14 @@ class DisabledURLSanitizerTest : public URLSanitizerTestBase {
 
 // These tests require document focus, and waiting for focus is flaky on mac.
 #if BUILDFLAG(IS_MAC)
-#define MAYBE_EnabledURLSanitizerTest DISABLED_EnabledURLSanitizerTest
-#define MAYBE_DisabledURLSanitizerTest DISABLED_DisabledURLSanitizerTest
+#define MAYBE_JSApi DISABLED_JSApi
 #else
-#define MAYBE_EnabledURLSanitizerTest EnabledURLSanitizerTest
-#define MAYBE_DisabledURLSanitizerTest DisabledURLSanitizerTest
+#define MAYBE_JSApi JSApi
 #endif
-IN_PROC_BROWSER_TEST_F(MAYBE_EnabledURLSanitizerTest, JSApi) {
+IN_PROC_BROWSER_TEST_F(EnabledURLSanitizerTest, MAYBE_JSApi) {
   Check();
 }
 
-IN_PROC_BROWSER_TEST_F(MAYBE_DisabledURLSanitizerTest, JSApi) {
+IN_PROC_BROWSER_TEST_F(DisabledURLSanitizerTest, MAYBE_JSApi) {
   Check();
 }
