@@ -1,5 +1,5 @@
 diff --git a/components/sync/protocol/proto_visitors.h b/components/sync/protocol/proto_visitors.h
-index 3c3d6a63a83ec11bc337239939e5d2c68078fb83..3fafcac9a465dacf30a4e5ebd1379d00756a343d 100644
+index 895babbcf52f656bed947b092fd6d0fe065be842..b8808aa38d6c985678fe9613cf2e7e4ffbb28e02 100644
 --- a/components/sync/protocol/proto_visitors.h
 +++ b/components/sync/protocol/proto_visitors.h
 @@ -640,6 +640,7 @@ VISIT_PROTO_FIELDS(const sync_pb::DeviceInfoSpecifics& proto) {

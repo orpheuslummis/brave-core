@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/BUILD.gn b/chrome/browser/BUILD.gn
-index f524f646ce0373c73dd638e4db08decf0cceb69d..885ccd52c3d3815d31eb6874a878d7825179995d 100644
+index 4c84b664e5291376a18a950e3663fa9be2f5bd18..5e57a6e1d9c9619936414683ca39af8293ffbd9d 100644
 --- a/chrome/browser/BUILD.gn
 +++ b/chrome/browser/BUILD.gn
-@@ -2618,6 +2618,7 @@ static_library("browser") {
+@@ -2601,6 +2601,7 @@ static_library("browser") {
    } else {
      sources += [ "net/net_error_diagnostics_dialog_stub.cc" ]
    }
@@ -10,7 +10,7 @@ index f524f646ce0373c73dd638e4db08decf0cceb69d..885ccd52c3d3815d31eb6874a878d782
  
    if (is_android) {
      sources += [
-@@ -8583,6 +8584,7 @@ static_library("browser_public_dependencies") {
+@@ -8575,6 +8576,7 @@ static_library("browser_public_dependencies") {
        "//rlz:rlz_lib",
      ]
    }

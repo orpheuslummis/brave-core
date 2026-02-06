@@ -1,8 +1,8 @@
 diff --git a/services/network/public/cpp/BUILD.gn b/services/network/public/cpp/BUILD.gn
-index b48bdf27cd97142ceebc1f0b769b502bf037ce36..fe310b4973c7d346ace1347d6e039efbcc6c7be3 100644
+index c0b0657c6527160cb863cd4de1fa012de27a2fd4..52ccfed23bd32a9992ce8aea934415a9a35470c8 100644
 --- a/services/network/public/cpp/BUILD.gn
 +++ b/services/network/public/cpp/BUILD.gn
-@@ -195,6 +195,7 @@ component("cpp") {
+@@ -204,6 +204,7 @@ component("cpp") {
      "//services/proxy_resolver/public/mojom",
    ]
  

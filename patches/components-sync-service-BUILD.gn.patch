@@ -1,8 +1,8 @@
 diff --git a/components/sync/service/BUILD.gn b/components/sync/service/BUILD.gn
-index 30bd373703915456f978aec894593f07a1f853d4..d00aa1be7f32f8a148d009fcb7c217e7cf5fc9b0 100644
+index 97445116ecf53463947b66dab3c548c3a4b8046a..299abef904150131e1d71ee1e6135e16a775c7e9 100644
 --- a/components/sync/service/BUILD.gn
 +++ b/components/sync/service/BUILD.gn
-@@ -141,4 +141,5 @@ static_library("service") {
+@@ -140,4 +140,5 @@ static_library("service") {
    }
  
    configs += [ "//build/config/compiler:wexit_time_destructors" ]

@@ -1,8 +1,8 @@
 diff --git a/components/os_crypt/sync/BUILD.gn b/components/os_crypt/sync/BUILD.gn
-index 2d155f49248a24b5551cb93e010ac1a0c0f94261..9368945296d061691e807790ee32226564b0600d 100644
+index 05f7ebfb413d85dd6f7d79096827a19649445539..35203dd53d910995d8805cc6521139ca6d25743c 100644
 --- a/components/os_crypt/sync/BUILD.gn
 +++ b/components/os_crypt/sync/BUILD.gn
-@@ -101,6 +101,7 @@ component("sync") {
+@@ -100,6 +100,7 @@ component("sync") {
    } else if (is_posix || is_fuchsia) {
      sources += [ "os_crypt_posix.cc" ]
    }

@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/about_flags.cc b/chrome/browser/about_flags.cc
-index ba5ddf7d8837e55ffb8d1f403291683ba2c47a4f..3190f1cf82749d18de82f57e898dba62c00f81fc 100644
+index 03a5c9fcb58383b153830682f903c2aa09022da9..0ef394acb274602ea99a82cd3da7593e8c02e51a 100644
 --- a/chrome/browser/about_flags.cc
 +++ b/chrome/browser/about_flags.cc
-@@ -5225,6 +5225,7 @@ const FeatureEntry::Choice kOmniboxAutofocusOnIncognitoNtpChoices[] = {
+@@ -4661,6 +4661,7 @@ const FeatureEntry::FeatureVariation
  //
  // When adding a new choice, add it to the end of the list.
  const FeatureEntry kFeatureEntries[] = {

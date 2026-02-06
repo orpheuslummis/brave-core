@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/actor/site_policy.cc b/chrome/browser/actor/site_policy.cc
-index 019d3f039149541ab4acd9d20edec36024240ba1..eff285323fe9fdc316e41249f19436e550deb6ef 100644
+index e2e1a4478cedbf64e3c84fba339ee40686caeb6b..37945b46aab5b940d4c03ef3ac0d625e291f7ce0 100644
 --- a/chrome/browser/actor/site_policy.cc
 +++ b/chrome/browser/actor/site_policy.cc
-@@ -157,6 +157,7 @@ void MayActOnUrlInternal(const GURL& url,
+@@ -165,6 +165,7 @@ void MayActOnUrlInternal(const GURL& url,
      return;
    }
  
