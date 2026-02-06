@@ -139,10 +139,9 @@ const flags_ui::FeatureEntry::FeatureParam kZCashShieldedTransactionsEnabled[] =
 
 const flags_ui::FeatureEntry::FeatureVariation kZCashFeatureVariations[] = {
     {"- Shielded support disabled", kZCashShieldedTransactionsDisabled,
-     std::size(kZCashShieldedTransactionsDisabled), nullptr},
+     nullptr},
 #if BUILDFLAG(ENABLE_ORCHARD)
-    {"- Shielded support enabled", kZCashShieldedTransactionsEnabled,
-     std::size(kZCashShieldedTransactionsEnabled), nullptr}
+    {"- Shielded support enabled", kZCashShieldedTransactionsEnabled, nullptr}
 #endif  // BUILDFLAG(ENABLE_ORCHARD)
 };
 #endif  // BUILDFLAG(ENABLE_BRAVE_WALLET)
