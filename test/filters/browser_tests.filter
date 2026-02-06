@@ -937,6 +937,8 @@
 -All/ContextMenuBrowserTest.ContextMenuForVideoWithoutReadableFrame/LinkPreview
 -All/ContextMenuBrowserTest.ContextMenuForVideoWithReadableFrame/LinkPreview*
 -All/ContextMenuBrowserTest.SaveLinkAsEntryIsDisabledForBlockedUrls/LinkPreviewEnabled
+-All/ExtensionManagementApiTestSupervised.ParentPermissionGrantedForEnable/*
+-All/ExtensionManagementApiTestSupervised.ParentPermissionNotGrantedForEnable/*
 -All/FamilyLink*Test.*/*
 -All/FamilyLinkUrlFilteringServiceCommonBrowserTest.*/*
 -All/SupervisedUserParentAccessObserverTest.CompletionCallbackExecution/*
@@ -2197,6 +2199,7 @@
 -PageInfoBubbleViewBrowserTest.InteractedWithFileSystemSubpage
 
 # These tests fail because they require the Chromium OAuth key to be configured
+-All/ParentPermissionDialogViewTest.*
 -All/ParentPermissionInputSectionLabelTest.PermissionReceived_*/*
 -All/SigninUiUtilTest*.*/*
 -AutofillSigninPromoTabHelperTest.MoveSavedPasswordToAccountStoreNoExistingAccount
