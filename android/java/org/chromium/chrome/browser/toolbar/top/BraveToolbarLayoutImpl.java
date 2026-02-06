@@ -410,9 +410,12 @@ public abstract class BraveToolbarLayoutImpl extends ToolbarLayout
     }
 
     public boolean isUrlBarFocused() {
-        if (getLocationBar() instanceof BraveLocationBarCoordinator) {
-            return ((BraveLocationBarCoordinator) getLocationBar()).isUrlBarFocused();
-        }
+        // WIP(AlexeyBarabash):
+        // isUrlBarFocused was removed from LocationBarCoordinator
+        // at 0c57afbab4d40c54ee55637488cf7a800c2cb378
+        // if (getLocationBar() instanceof BraveLocationBarCoordinator) {
+        //     return ((BraveLocationBarCoordinator) getLocationBar()).isUrlBarFocused();
+        // }
         return false;
     }
 
