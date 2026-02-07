@@ -70,9 +70,9 @@ bool HttpsUpgradeExceptionsService::CanUpgradeToHTTPS(const GURL& url) {
   }
 
   if (!is_ready_) {
-    // We don't have the exceptions list loaded yet. To avoid breakage,
-    // don't upgrade any websites yet.
-    return false;
+    // We don't have the exceptions list loaded yet. It means the host should be
+    // considered as excluded from the exception list.
+    return true;
   }
   // Allow upgrade only if the domain is not on the exceptions list.
   return !exceptional_domains_.contains(url.host());
