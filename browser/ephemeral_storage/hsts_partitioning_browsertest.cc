@@ -7,7 +7,9 @@
 #include "base/strings/pattern.h"
 #include "base/strings/strcat.h"
 #include "base/test/bind.h"
+#include "brave/browser/brave_browser_process.h"
 #include "brave/components/brave_shields/core/browser/brave_shields_utils.h"
+#include "brave/components/https_upgrade_exceptions/browser/https_upgrade_exceptions_service.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/browser.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
@@ -52,6 +54,13 @@ std::unique_ptr<net::test_server::HttpResponse> RespondWithServerType(
   return http_response;
 }
 
+constexpr char kHttpsUpgradeExceptionsTestDomain[] = R"(a.com
+b.com
+c.com
+d.com
+sub.a.com
+)";
+
 }  // namespace
 
 class HSTSPartitioningBrowserTestBase : public InProcessBrowserTest {
@@ -85,6 +94,8 @@ class HSTSPartitioningBrowserTestBase : public InProcessBrowserTest {
     InProcessBrowserTest::SetUpOnMainThread();
     host_resolver()->AddRule("*", "127.0.0.1");
     mock_cert_verifier_.mock_cert_verifier()->set_default_result(net::OK);
+    g_brave_browser_process->https_upgrade_exceptions_service()
+        ->OnDATFileDataReady(kHttpsUpgradeExceptionsTestDomain);
   }
 
   void SetUpInProcessBrowserTestFixture() override {
