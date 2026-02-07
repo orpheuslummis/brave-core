@@ -59,6 +59,7 @@ b.com
 c.com
 d.com
 sub.a.com
+sub.b.com
 )";
 
 }  // namespace
